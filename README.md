@@ -9,6 +9,8 @@ Specifications are added incrementally, and the tech stack is not chosen yet.
 ## Specifications
 
 - The list of client logos is maintained in a JSON config file.
+- Each client has its full company name and a logo file name, and the logo files are stored in one folder.
+- The initial clients are those of the logo carousel on https://simsab.net, in the same order.
 
 ## Maintaining the list
 

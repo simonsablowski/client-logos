@@ -1,4 +1,20 @@
 {
   "$schema": "./clients.schema.json",
-  "clients": []
+  "clients": [
+    { "name": "Siemens AG", "logo": "siemens.png" },
+    { "name": "European Central Bank", "logo": "ecb.svg" },
+    { "name": "Volkswagen Group Future Center Europe GmbH", "logo": "vw-fce.png" },
+    { "name": "Becton Dickinson Rowa Germany GmbH", "logo": "bd-rowa.png" },
+    { "name": "Bundesdruckerei GmbH", "logo": "bundesdruckerei.svg" },
+    { "name": "SAP SE", "logo": "sap.svg" },
+    { "name": "ABB Ltd", "logo": "abb.svg" },
+    { "name": "JT International SA", "logo": "jti.png" },
+    { "name": "Bayer AG", "logo": "bayer.svg" },
+    { "name": "tripunkt GmbH", "logo": "pathfinder.png" },
+    { "name": "Delivery Hero SE", "logo": "delivery-hero.svg" },
+    { "name": "SumUp Limited", "logo": "sumup.svg" },
+    { "name": "HelloFresh SE", "logo": "hellofresh.png" },
+    { "name": "NewStore GmbH", "logo": "newstore.png" },
+    { "name": "Kaiko Systems GmbH", "logo": "kaiko-systems.png" }
+  ]
 }
