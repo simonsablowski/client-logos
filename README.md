@@ -4,8 +4,28 @@ A project for displaying client logos.
 
 ## Status
 
-Initial setup. Specifications are added incrementally, and the tech stack is not chosen yet.
+Specifications are added incrementally, and the tech stack is not chosen yet.
 
 ## Specifications
 
-None yet.
+- The list of client logos is maintained in a JSON config file.
+
+## Maintaining the list
+
+Add each client to `clients.json` and put its logo file into `logos/`. The order in the file is the display order.
+
+```json
+{
+  "name": "Example Company",
+  "logo": "example-company.svg",
+  "url": "https://example.com"
+}
+```
+
+| Field  | Required | Description                                           |
+| ------ | -------- | ----------------------------------------------------- |
+| `name` | yes      | Client name, also the alternative text of the logo    |
+| `logo` | yes      | File name in `logos/` (SVG, PNG, JPG, WebP or AVIF)   |
+| `url`  | no       | Link to the client's website, starting with `http(s)` |
+
+Editors that support JSON Schema check entries against `clients.schema.json` while you type.

@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Client logo list",
+  "type": "object",
+  "required": ["clients"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "clients": {
+      "description": "Clients in display order.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "logo"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Client name, also used as the alternative text of the logo.",
+            "type": "string",
+            "minLength": 1
+          },
+          "logo": {
+            "description": "File name of the logo in the logos folder.",
+            "type": "string",
+            "pattern": "^[^/\\\\]+\\.(svg|png|jpg|jpeg|webp|avif)$"
+          },
+          "url": {
+            "description": "Optional link to the client's website.",
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        }
+      }
+    }
+  }
+}
