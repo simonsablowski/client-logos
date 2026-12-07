@@ -11,9 +11,9 @@ Specifications are added incrementally. The page is plain HTML, CSS and JavaScri
 - The list of client logos is maintained in a JSON config file.
 - Each client has its full company name and a logo file name, and the logo files are stored in one folder.
 - The initial clients are those of the logo carousel on https://simsab.net, in the same order.
-
 - A web page displays the logos using its full width and height, and sizes them relative to the available space.
 - Each client has a priority from 1 to 3. More important references get bigger logos.
+- Logos are SVG files wherever a suitable one is available.
 
 ## Running locally
 
