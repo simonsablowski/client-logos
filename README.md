@@ -4,13 +4,24 @@ A project for displaying client logos.
 
 ## Status
 
-Specifications are added incrementally, and the tech stack is not chosen yet.
+Specifications are added incrementally. The page is plain HTML, CSS and JavaScript without dependencies or a build step.
 
 ## Specifications
 
 - The list of client logos is maintained in a JSON config file.
 - Each client has its full company name and a logo file name, and the logo files are stored in one folder.
 - The initial clients are those of the logo carousel on https://simsab.net, in the same order.
+
+- A web page displays the logos using its full width and height, and sizes them relative to the available space.
+- Each client has a priority from 1 to 3. More important references get bigger logos.
+
+## Running locally
+
+```
+npm start
+```
+
+Then open http://localhost:4173. Opening `index.html` directly as a file does not work, because the browser does not let it read `clients.json`.
 
 ## Maintaining the list
 
@@ -20,14 +31,16 @@ Add each client to `clients.json` and put its logo file into `logos/`. The order
 {
   "name": "Example Company",
   "logo": "example-company.svg",
+  "priority": 2,
   "url": "https://example.com"
 }
 ```
 
-| Field  | Required | Description                                           |
-| ------ | -------- | ----------------------------------------------------- |
-| `name` | yes      | Client name, also the alternative text of the logo    |
-| `logo` | yes      | File name in `logos/` (SVG, PNG, JPG, WebP or AVIF)   |
-| `url`  | no       | Link to the client's website, starting with `http(s)` |
+| Field      | Required | Description                                           |
+| ---------- | -------- | ----------------------------------------------------- |
+| `name`     | yes      | Client name, also the alternative text of the logo    |
+| `logo`     | yes      | File name in `logos/` (SVG, PNG, JPG, WebP or AVIF)   |
+| `priority` | yes      | 1 (most important, biggest logo), 2 or 3              |
+| `url`      | no       | Link to the client's website, starting with `http(s)` |
 
 Editors that support JSON Schema check entries against `clients.schema.json` while you type.

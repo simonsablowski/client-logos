@@ -1,0 +1,109 @@
+// Relative size of a logo per priority (1 is the most important).
+// The factor applies to width and height, so the area grows with its square.
+const SCALE = { 1: 1.7, 2: 1.3, 3: 1 };
+
+// Space around each logo, relative to the base size.
+const GAP = { x: 0.5, y: 0.4 };
+
+const wall = document.getElementById('wall');
+
+// Resolves with the logo's elements once the image has loaded or failed.
+function createEntry({ name, logo, url, priority }) {
+  const item = document.createElement('li');
+  const image = new Image();
+  image.alt = name;
+
+  let content = image;
+  if (url) {
+    content = document.createElement('a');
+    content.href = url;
+    content.append(image);
+  }
+  item.append(content);
+
+  const entry = { item, image, scale: SCALE[priority] ?? SCALE[3], ratio: 2 };
+
+  return new Promise((resolve) => {
+    image.onload = () => {
+      entry.ratio = image.naturalWidth / image.naturalHeight || entry.ratio;
+      resolve(entry);
+    };
+    image.onerror = () => {
+      item.textContent = name;
+      resolve(entry);
+    };
+    image.src = `logos/${encodeURIComponent(logo)}`;
+  });
+}
+
+// Logos of the same priority get the same area, whatever their shape.
+function boxes(entries, unit) {
+  return entries.map(({ scale, ratio }) => {
+    const width = unit * scale * Math.sqrt(ratio);
+    const height = (unit * scale) / Math.sqrt(ratio);
+    return {
+      width,
+      height,
+      outerWidth: Math.floor(width + unit * GAP.x),
+      outerHeight: Math.floor(height + unit * GAP.y),
+    };
+  });
+}
+
+// Wraps the boxes into rows the way flexbox does and checks that they all fit.
+function fits(candidates, width, height) {
+  let rowWidth = 0;
+  let rowHeight = 0;
+  let totalHeight = 0;
+  for (const box of candidates) {
+    if (box.outerWidth > width) return false;
+    if (rowWidth + box.outerWidth > width) {
+      totalHeight += rowHeight;
+      rowWidth = 0;
+      rowHeight = 0;
+    }
+    rowWidth += box.outerWidth;
+    rowHeight = Math.max(rowHeight, box.outerHeight);
+  }
+  return totalHeight + rowHeight <= height;
+}
+
+// Finds the largest base size at which every logo fits into the available space.
+function layout(entries) {
+  const { clientWidth: width, clientHeight: height } = wall;
+  let low = 0;
+  let high = Math.max(width, height);
+  for (let step = 0; step < 30; step++) {
+    const middle = (low + high) / 2;
+    if (fits(boxes(entries, middle), width, height)) low = middle;
+    else high = middle;
+  }
+
+  boxes(entries, low).forEach((box, index) => {
+    const { item, image } = entries[index];
+    item.style.width = `${box.outerWidth}px`;
+    item.style.height = `${box.outerHeight}px`;
+    image.style.width = `${box.width}px`;
+    image.style.height = `${box.height}px`;
+  });
+}
+
+async function main() {
+  const response = await fetch('clients.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`clients.json: HTTP ${response.status}`);
+  const { clients } = await response.json();
+
+  const entries = await Promise.all(clients.map(createEntry));
+  wall.replaceChildren(...entries.map((entry) => entry.item));
+
+  // Runs once on start and again whenever the available space changes.
+  new ResizeObserver(() => layout(entries)).observe(wall);
+}
+
+main().catch((error) => {
+  console.error(error);
+  const message = document.createElement('p');
+  message.className = 'message';
+  message.textContent = 'The client logos could not be loaded.';
+  wall.replaceWith(message);
+});

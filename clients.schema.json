@@ -11,7 +11,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "logo"],
+        "required": ["name", "logo", "priority"],
         "additionalProperties": false,
         "properties": {
           "name": {
@@ -23,6 +23,11 @@
             "description": "File name of the logo in the logos folder.",
             "type": "string",
             "pattern": "^[^/\\\\]+\\.(svg|png|jpg|jpeg|webp|avif)$"
+          },
+          "priority": {
+            "description": "Importance of the reference: 1 (highest, biggest logo) to 3 (lowest).",
+            "type": "integer",
+            "enum": [1, 2, 3]
           },
           "url": {
             "description": "Optional link to the client's website.",
