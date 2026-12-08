@@ -1,20 +1,20 @@
 {
   "$schema": "./clients.schema.json",
   "clients": [
-    { "name": "Siemens AG", "logo": "siemens.svg", "priority": 2 },
-    { "name": "European Central Bank", "logo": "ecb.svg", "priority": 2 },
-    { "name": "Volkswagen Group Future Center Europe GmbH", "logo": "vw-fce.png", "priority": 2 },
-    { "name": "Becton Dickinson Rowa Germany GmbH", "logo": "bd-rowa.png", "priority": 2 },
-    { "name": "Bundesdruckerei GmbH", "logo": "bundesdruckerei.svg", "priority": 2 },
-    { "name": "SAP SE", "logo": "sap.svg", "priority": 2 },
-    { "name": "ABB Ltd", "logo": "abb.svg", "priority": 2 },
+    { "name": "Siemens AG", "logo": "siemens.svg", "priority": 1 },
+    { "name": "European Central Bank", "logo": "ecb.svg", "priority": 1 },
+    { "name": "Volkswagen Group Future Center Europe GmbH", "logo": "vw-fce.png", "priority": 1 },
+    { "name": "Becton Dickinson Rowa Germany GmbH", "logo": "bd-rowa.png", "priority": 1 },
+    { "name": "Bundesdruckerei GmbH", "logo": "bundesdruckerei.svg", "priority": 3 },
+    { "name": "SAP SE", "logo": "sap.svg", "priority": 3 },
+    { "name": "ABB Ltd", "logo": "abb.svg", "priority": 3 },
     { "name": "JT International SA", "logo": "jti.svg", "priority": 2 },
     { "name": "Bayer AG", "logo": "bayer.svg", "priority": 2 },
-    { "name": "tripunkt GmbH", "logo": "pathfinder.svg", "priority": 2 },
+    { "name": "tripunkt GmbH", "logo": "pathfinder.svg", "priority": 3 },
     { "name": "Delivery Hero SE", "logo": "delivery-hero.svg", "priority": 2 },
-    { "name": "SumUp Limited", "logo": "sumup.svg", "priority": 2 },
+    { "name": "SumUp Limited", "logo": "sumup.svg", "priority": 1 },
     { "name": "HelloFresh SE", "logo": "hellofresh.png", "priority": 2 },
     { "name": "NewStore GmbH", "logo": "newstore.png", "priority": 2 },
-    { "name": "Kaiko Systems GmbH", "logo": "kaiko-systems.png", "priority": 2 }
+    { "name": "Kaiko Systems GmbH", "logo": "kaiko-systems.png", "priority": 3 }
   ]
 }
