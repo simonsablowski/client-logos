@@ -1,6 +1,6 @@
 // Relative size of a logo per priority (1 is the most important).
 // The factor applies to width and height, so the area grows with its square.
-const SCALE = { 1: 1.7, 2: 1.3, 3: 1 };
+const SCALE = { 1: 3, 2: 2, 3: 1 };
 
 // Space around each logo, relative to the base size.
 const GAP = { x: 0.5, y: 0.4 };

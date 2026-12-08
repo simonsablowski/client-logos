@@ -12,7 +12,7 @@ Specifications are added incrementally. The page is plain HTML, CSS and JavaScri
 - Each client has its full company name and a logo file name, and the logo files are stored in one folder.
 - The initial clients are those of the logo carousel on https://simsab.net, in carousel order in the file.
 - A web page displays the logos using its full width and height, and sizes them relative to the available space.
-- Each client has a priority from 1 to 3. More important references get bigger logos.
+- Each client has a priority from 1 to 3. More important references get bigger logos. A priority 1 logo is three times as wide and high as a priority 3 logo, and a priority 2 logo twice.
 - Logos are sorted by priority, the most important first.
 - Logos are SVG files wherever a suitable one is available.
 
