@@ -10,9 +10,10 @@ Specifications are added incrementally. The page is plain HTML, CSS and JavaScri
 
 - The list of client logos is maintained in a JSON config file.
 - Each client has its full company name and a logo file name, and the logo files are stored in one folder.
-- The initial clients are those of the logo carousel on https://simsab.net, in the same order.
+- The initial clients are those of the logo carousel on https://simsab.net, in carousel order in the file.
 - A web page displays the logos using its full width and height, and sizes them relative to the available space.
 - Each client has a priority from 1 to 3. More important references get bigger logos.
+- Logos are sorted by priority, the most important first.
 - Logos are SVG files wherever a suitable one is available.
 
 ## Running locally
@@ -25,7 +26,7 @@ Then open http://localhost:4173. Opening `index.html` directly as a file does no
 
 ## Maintaining the list
 
-Add each client to `clients.json` and put its logo file into `logos/`. The order in the file is the display order.
+Add each client to `clients.json` and put its logo file into `logos/`. Logos are displayed by priority, and clients with the same priority appear in the order of the file.
 
 ```json
 {

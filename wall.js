@@ -93,7 +93,9 @@ async function main() {
   if (!response.ok) throw new Error(`clients.json: HTTP ${response.status}`);
   const { clients } = await response.json();
 
-  const entries = await Promise.all(clients.map(createEntry));
+  // Highest priority first. The sort is stable, so equal priorities keep the file order.
+  const sorted = [...clients].sort((a, b) => a.priority - b.priority);
+  const entries = await Promise.all(sorted.map(createEntry));
   wall.replaceChildren(...entries.map((entry) => entry.item));
 
   // Runs once on start and again whenever the available space changes.

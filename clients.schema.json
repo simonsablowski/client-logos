@@ -7,7 +7,7 @@
   "properties": {
     "$schema": { "type": "string" },
     "clients": {
-      "description": "Clients in display order.",
+      "description": "Clients, displayed by priority and in this order within the same priority.",
       "type": "array",
       "items": {
         "type": "object",
