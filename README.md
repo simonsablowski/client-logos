@@ -15,6 +15,7 @@ Specifications are added incrementally. The page is plain HTML, CSS and JavaScri
 - A web page displays the logos using its full width and height, and sizes them relative to the available space.
 - Each client has a priority from 1 to 3. More important references get bigger logos. A priority 1 logo is three times as wide and high as a priority 3 logo, and a priority 2 logo twice.
 - Logos are sorted by priority, the most important first.
+- A thin line separates the logos of different priorities.
 - Logos are SVG files wherever a suitable one is available.
 
 ## Running locally

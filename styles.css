@@ -41,6 +41,16 @@ body {
   text-align: center;
 }
 
+/* A full-width row holding a thin line, inset from both edges. */
+#wall .divider {
+  display: block;
+  flex: 0 0 100%;
+  height: 1px; /* Keep in sync with DIVIDER_HEIGHT in wall.js. */
+  padding: 0 6%;
+  background: #e4e4e4;
+  background-clip: content-box;
+}
+
 #wall img {
   display: block;
   object-fit: contain;

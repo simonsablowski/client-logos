@@ -5,6 +5,9 @@ const SCALE = { 1: 3, 2: 2, 3: 1 };
 // Space around each logo, relative to the base size.
 const GAP = { x: 0.5, y: 0.4 };
 
+// Height in pixels of the line between two priorities. Keep in sync with styles.css.
+const DIVIDER_HEIGHT = 1;
+
 const wall = document.getElementById('wall');
 
 // Resolves with the logo's elements once the image has loaded or failed.
@@ -21,7 +24,7 @@ function createEntry({ name, logo, url, priority }) {
   }
   item.append(content);
 
-  const entry = { item, image, scale: SCALE[priority] ?? SCALE[3], ratio: 2 };
+  const entry = { item, image, priority, scale: SCALE[priority] ?? SCALE[3], ratio: 2 };
 
   return new Promise((resolve) => {
     image.onload = () => {
@@ -51,21 +54,27 @@ function boxes(entries, unit) {
 }
 
 // Wraps the boxes into rows the way flexbox does and checks that they all fit.
-function fits(candidates, width, height) {
+// Every priority starts a new row below a divider line.
+function fits(entries, candidates, width, height) {
   let rowWidth = 0;
   let rowHeight = 0;
   let totalHeight = 0;
-  for (const box of candidates) {
-    if (box.outerWidth > width) return false;
-    if (rowWidth + box.outerWidth > width) {
+  candidates.forEach((box, index) => {
+    const startsGroup = index > 0 && entries[index].priority !== entries[index - 1].priority;
+    if (startsGroup) {
+      totalHeight += rowHeight + DIVIDER_HEIGHT;
+      rowWidth = 0;
+      rowHeight = 0;
+    } else if (rowWidth + box.outerWidth > width) {
       totalHeight += rowHeight;
       rowWidth = 0;
       rowHeight = 0;
     }
     rowWidth += box.outerWidth;
     rowHeight = Math.max(rowHeight, box.outerHeight);
-  }
-  return totalHeight + rowHeight <= height;
+  });
+  const tooWide = candidates.some((box) => box.outerWidth > width);
+  return !tooWide && totalHeight + rowHeight <= height;
 }
 
 // Finds the largest base size at which every logo fits into the available space.
@@ -75,7 +84,7 @@ function layout(entries) {
   let high = Math.max(width, height);
   for (let step = 0; step < 30; step++) {
     const middle = (low + high) / 2;
-    if (fits(boxes(entries, middle), width, height)) low = middle;
+    if (fits(entries, boxes(entries, middle), width, height)) low = middle;
     else high = middle;
   }
 
@@ -96,7 +105,15 @@ async function main() {
   // Highest priority first. The sort is stable, so equal priorities keep the file order.
   const sorted = [...clients].sort((a, b) => a.priority - b.priority);
   const entries = await Promise.all(sorted.map(createEntry));
-  wall.replaceChildren(...entries.map((entry) => entry.item));
+  // A purely visual line between two priorities, hidden from assistive technology.
+  const items = entries.flatMap((entry, index) => {
+    if (index === 0 || entry.priority === entries[index - 1].priority) return [entry.item];
+    const divider = document.createElement('li');
+    divider.className = 'divider';
+    divider.setAttribute('aria-hidden', 'true');
+    return [divider, entry.item];
+  });
+  wall.replaceChildren(...items);
 
   // Runs once on start and again whenever the available space changes.
   new ResizeObserver(() => layout(entries)).observe(wall);
