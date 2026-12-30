@@ -1,6 +1,6 @@
 // Relative size of a logo per priority (1 is the most important).
 // The factor applies to width and height, so the area grows with its square.
-const SCALE = { 1: 3, 2: 2, 3: 1 };
+const SCALE = { 1: 3, 2: 2, 3: 1, 4: 0.75 };
 
 // Space around each logo, relative to the base size.
 const GAP = { x: 0.5, y: 0.4 };
@@ -24,7 +24,7 @@ function createEntry({ name, logo, url, priority }) {
   }
   item.append(content);
 
-  const entry = { item, image, priority, scale: SCALE[priority] ?? SCALE[3], ratio: 2 };
+  const entry = { item, image, priority, scale: SCALE[priority] ?? SCALE[4], ratio: 2 };
 
   return new Promise((resolve) => {
     image.onload = () => {

@@ -25,9 +25,9 @@
             "pattern": "^[^/\\\\]+\\.(svg|png|jpg|jpeg|webp|avif)$"
           },
           "priority": {
-            "description": "Importance of the reference: 1 (highest, biggest logo) to 3 (lowest).",
+            "description": "Importance of the reference: 1 (highest, biggest logo) to 4 (lowest).",
             "type": "integer",
-            "enum": [1, 2, 3]
+            "enum": [1, 2, 3, 4]
           },
           "url": {
             "description": "Optional link to the client's website.",
