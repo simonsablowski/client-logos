@@ -53,28 +53,77 @@ function boxes(entries, unit) {
   });
 }
 
-// Wraps the boxes into rows the way flexbox does and checks that they all fit.
-// Every priority starts a new row below a divider line.
-function fits(entries, candidates, width, height) {
-  let rowWidth = 0;
-  let rowHeight = 0;
-  let totalHeight = 0;
-  candidates.forEach((box, index) => {
-    const startsGroup = index > 0 && entries[index].priority !== entries[index - 1].priority;
-    if (startsGroup) {
-      totalHeight += rowHeight + DIVIDER_HEIGHT;
-      rowWidth = 0;
-      rowHeight = 0;
-    } else if (rowWidth + box.outerWidth > width) {
-      totalHeight += rowHeight;
-      rowWidth = 0;
-      rowHeight = 0;
+// Splits the widths, kept in order, into as few rows as possible and then
+// evens out those rows, so that no row is left much emptier than the others.
+function balance(widths, width) {
+  let count = 1;
+  let used = 0;
+  for (const next of widths) {
+    if (used + next > width) {
+      count++;
+      used = 0;
     }
-    rowWidth += box.outerWidth;
-    rowHeight = Math.max(rowHeight, box.outerHeight);
-  });
-  const tooWide = candidates.some((box) => box.outerWidth > width);
-  return !tooWide && totalHeight + rowHeight <= height;
+    used += next;
+  }
+
+  // best[i] is the lowest cost of putting the first i logos into the rows so far,
+  // where the cost is the sum of the squared free space of every row.
+  let best = [0, ...widths.map(() => Infinity)];
+  const starts = [];
+  for (let row = 0; row < count; row++) {
+    const next = best.map(() => Infinity);
+    const from = [];
+    for (let end = 1; end <= widths.length; end++) {
+      let sum = 0;
+      for (let begin = end - 1; begin >= 0; begin--) {
+        sum += widths[begin];
+        if (sum > width) break;
+        const cost = best[begin] + (width - sum) ** 2;
+        if (cost < next[end]) {
+          next[end] = cost;
+          from[end] = begin;
+        }
+      }
+    }
+    best = next;
+    starts.push(from);
+  }
+
+  // Walks back from the last row to collect the number of logos in each row.
+  const lengths = [];
+  for (let row = count - 1, end = widths.length; row >= 0; row--) {
+    lengths.unshift(end - starts[row][end]);
+    end = starts[row][end];
+  }
+  return lengths;
+}
+
+// Arranges the boxes into rows. Every priority starts a new row.
+function arrange(entries, candidates, width) {
+  const rows = [];
+  let start = 0;
+  for (let end = 1; end <= entries.length; end++) {
+    if (end < entries.length && entries[end].priority === entries[start].priority) continue;
+    const group = candidates.slice(start, end);
+    let offset = 0;
+    for (const length of balance(group.map((box) => box.outerWidth), width)) {
+      rows.push(group.slice(offset, offset + length));
+      offset += length;
+    }
+    start = end;
+  }
+  return rows;
+}
+
+// Checks that all rows and the divider lines between the priorities fit.
+function fits(entries, candidates, width, height) {
+  if (candidates.some((box) => box.outerWidth > width)) return false;
+  const dividers = new Set(entries.map((entry) => entry.priority)).size - 1;
+  const rowsHeight = arrange(entries, candidates, width).reduce(
+    (total, row) => total + Math.max(...row.map((box) => box.outerHeight)),
+    0,
+  );
+  return rowsHeight + dividers * DIVIDER_HEIGHT <= height;
 }
 
 // Finds the largest base size at which every logo fits into the available space.
@@ -88,9 +137,16 @@ function layout(entries) {
     else high = middle;
   }
 
-  boxes(entries, low).forEach((box, index) => {
+  // Each item gets an equal share of its row's free space, which fills the row
+  // and so makes flexbox wrap exactly where the balanced rows end.
+  const final = boxes(entries, low);
+  for (const row of arrange(entries, final, width)) {
+    const free = width - row.reduce((total, box) => total + box.outerWidth, 0);
+    for (const box of row) box.itemWidth = box.outerWidth + Math.floor(free / row.length);
+  }
+  final.forEach((box, index) => {
     const { item, image } = entries[index];
-    item.style.width = `${box.outerWidth}px`;
+    item.style.width = `${box.itemWidth}px`;
     item.style.height = `${box.outerHeight}px`;
     image.style.width = `${box.width}px`;
     image.style.height = `${box.height}px`;
